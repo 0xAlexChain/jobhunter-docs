@@ -7,20 +7,18 @@
 ' Открытые вопросы источников сохранены ниже; согласование со стейкхолдерами не заявляется.
 '
 ' Источники содержания:
-' 1. docs/context/Business Requirements Document.md, v0.8, §4.1.
-' 2. docs/context/Stakeholder Analysis Document.md, v1.1:
+' 1. context/Business Requirements Document.md, v0.8, §4.1.
+' 2. context/Stakeholder Analysis Document.md, v1.1:
 '    SH-001, SH-002 — пользовательские роли, но не весь реестр — акторы.
-' 3. docs/models/Domain Model (DDD).md, 2026-11-28:
+' 3. models/Domain Model (DDD).md, 2026-11-28:
 '    границы CTX, контекстные глоссарии, MVP/Deferred, открытые вопросы.
-' 4. docs/models/Context Diagram.puml:
+' 4. models/Context Diagram.puml:
 '    уточнение состава внешних участников и характера взаимодействий.
 ' Дополнительный контекст локального ревью 2026-12-07:
-' docs/models/Use_cases/UC-20. Подключить Telegram-источник публикаций к мониторингу.md;
-' docs/models/Use_cases/UC-30. Получить и обработать новое сообщение из Telegram.md;
-' docs/models/Use_cases/UC-31. Авторизовать Telegram-аккаунт.md;
-' docs/models/Use_cases/UC Восстановить синхронизацию Telegram.md.
-' Методологический ориентир:
-' methodology/03.02.01 Диаграмма прецедентов (Use Case Diagram) v.2.md.
+' models/Use_cases/UC-20. Подключить Telegram-источник публикаций к мониторингу.md;
+' models/Use_cases/UC-30. Получить и обработать новое сообщение из Telegram.md;
+' models/Use_cases/UC-31. Авторизовать Telegram-аккаунт.md;
+' models/Use_cases/UC Восстановить синхронизацию Telegram.md.
 '
 ' Граница: первая поставка MVP, включая ФТ Should Have из §4.1 BRD.
 ' Основной разрез — цели уровня Sea/User Goal. В CTX-01 сохранены также

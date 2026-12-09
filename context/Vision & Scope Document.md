@@ -53,7 +53,7 @@
 
 ## **4. Заинтересованные стороны (Stakeholders)**
 
-Cм. [Stakeholder Analysis Document](../docs/context/Stakeholder%20Analysis%20Document.md)
+Cм. [Stakeholder Analysis Document](../context/Stakeholder%20Analysis%20Document.md)
 
 ## **5. Ключевые возможности (Features)**
 
@@ -130,7 +130,7 @@ Cм. [Stakeholder Analysis Document](../docs/context/Stakeholder%20Analysis%20Do
 
 #### 1. Контекстная диаграмма (PlantUML)
 
-> Диаграмма [DFD Context Diagram](../docs/models/Context%20Diagram.puml) (Level 0) построена в нотации **Gane & Sarson (Гейна — Сарсона)**.
+> Диаграмма [DFD Context Diagram](../models/Context%20Diagram.puml) (Level 0) построена в нотации **Gane & Sarson (Гейна — Сарсона)**.
 
 #### 2. Архитектурное описание контекста и границ
 
@@ -253,7 +253,7 @@ Cм. [Stakeholder Analysis Document](../docs/context/Stakeholder%20Analysis%20Do
 * Product KPI характеризуют качество сервиса и непосредственно влияют на Business KPI.  
 * Operational KPI отражают эффективность внутренних процессов и технической платформы и влияют на Product KPI.
 
-Целевые значения задаются в целях в [Business Requirements Document](../docs/context/Business%20Requirements%20Document.md). Каталог ниже задаёт определение и базу расчёта. Алгоритмы продуктовой фиксации (элемент интерфейса, событие) в этом документе не специфицируются.
+Целевые значения задаются в целях в [Business Requirements Document](../context/Business%20Requirements%20Document.md). Каталог ниже задаёт определение и базу расчёта. Алгоритмы продуктовой фиксации (элемент интерфейса, событие) в этом документе не специфицируются.
 
 **Правила проверки целей MVP:**
 
@@ -295,12 +295,12 @@ Cм. [Stakeholder Analysis Document](../docs/context/Stakeholder%20Analysis%20Do
 Раздел отражает причинно-следственную связь между бизнес-целями, продуктовыми и операционными показателями. Диаграммы KPI Tree концептуальны и не задают формулы расчёта KPI.
 
 ##### MVP:
-[KPI Tree - Business Goal 1](../docs/models/KPI_Tree/KPI%20Tree%20-%20Business%20Goal%201.dot)  
-[KPI Tree - Business Goal 2](../docs/models/KPI_Tree/KPI%20Tree%20-%20Business%20Goal%202.dot)  
-[KPI Tree - Business Goal 3](../docs/models/KPI_Tree/KPI%20Tree%20-%20Business%20Goal%203.dot)
+[KPI Tree - Business Goal 1](../models/KPI_Tree/KPI%20Tree%20-%20Business%20Goal%201.dot)  
+[KPI Tree - Business Goal 2](../models/KPI_Tree/KPI%20Tree%20-%20Business%20Goal%202.dot)  
+[KPI Tree - Business Goal 3](../models/KPI_Tree/KPI%20Tree%20-%20Business%20Goal%203.dot)
 
 ##### Product-Market Fit:
-[KPI Tree - Business Goal 1 (PMF)](../docs/models/KPI_Tree/KPI%20Tree%20-%20Business%20Goal%201%20(PMF).dot)
+[KPI Tree - Business Goal 1 (PMF)](../models/KPI_Tree/KPI%20Tree%20-%20Business%20Goal%201%20(PMF).dot)
 
 ## **8. Деловые риски (Business risks)**
 
@@ -326,11 +326,11 @@ Cм. [Stakeholder Analysis Document](../docs/context/Stakeholder%20Analysis%20Do
 
 * **Предположения (Assumptions):**  
 
-См. [Business Requirements Document, ### 5.3 Предположения](../docs/context/Business%20Requirements%20Document.md).
+См. [Business Requirements Document, ### 5.3 Предположения](../context/Business%20Requirements%20Document.md).
 
 * **Зависимости (Dependencies):**  
 
-См. [Business Requirements Document, ### 5.5 Зависимости](../docs/context/Business%20Requirements%20Document.md).
+См. [Business Requirements Document, ### 5.5 Зависимости](../context/Business%20Requirements%20Document.md).
 
 #### **12. Критерии готовности операционной платформы MVP**
 

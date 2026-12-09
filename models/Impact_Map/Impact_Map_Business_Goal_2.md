@@ -5,9 +5,9 @@
 **Идентификаторы:** G1, A*, I*, D* локальны для этого файла; G1 соответствует цели MVP № 2 BRD.
 
 **Источники:**
-- **BRD** — [Business Requirements Document](../docs/context/Business%20Requirements%20Document.md), § 1: назначение MVP, общие условия, цель MVP 2 и граница вывода по MVP.
-- **VS** — [Vision & Scope Document](../docs/context/Vision%20%26%20Scope%20Document.md), прежде всего §§ 1–3, 7–10; § 5 использован для проверки происхождения кандидатов возможностей и статуса MVP/Deferred.
-- **SA** — [Stakeholder Analysis Document](../docs/context/Stakeholder%20Analysis%20Document.md), реестр § 1 и профили SH-001/SH-002 в § 3.
+- **BRD** — [Business Requirements Document](../context/Business%20Requirements%20Document.md), § 1: назначение MVP, общие условия, цель MVP 2 и граница вывода по MVP.
+- **VS** — [Vision & Scope Document](../context/Vision%20%26%20Scope%20Document.md), прежде всего §§ 1–3, 7–10; § 5 использован для проверки происхождения кандидатов возможностей и статуса MVP/Deferred.
+- **SA** — [Stakeholder Analysis Document](../context/Stakeholder%20Analysis%20Document.md), реестр § 1 и профили SH-001/SH-002 в § 3.
 
 Рыночный контекст принят в пределах утверждений VS. Связи решения с поведением и итоговым улучшением не доказаны наличием требований; ниже они явно рассматриваются как гипотезы.
 
