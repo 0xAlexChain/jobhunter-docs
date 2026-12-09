@@ -1,0 +1,38 @@
+digraph KPI_Goal3 {
+
+rankdir=TB;
+splines=ortho;
+nodesep=0.8;
+ranksep=1;
+
+graph[
+    fontname="Segoe UI",
+    fontsize=20,
+    labelloc="t",
+    label="Бизнес-цель 3 (MBI)\nСформировать доверие к рекомендациям как к безопасному источнику вакансий\nScam Precision — контроль точности пометок, не полноты выявления фрода"
+];
+
+node[
+    shape=box,
+    style="rounded,filled",
+    fontname="Segoe UI",
+    fontsize=11,
+    margin="0.20,0.12"
+];
+
+edge[
+    color="#7f8c8d",
+    arrowsize=0.8
+];
+
+subgraph cluster_product {
+    label="Product KPI";
+    color=white;
+
+    P5[label="Scam\nPrecision", fillcolor="#70AD47"];
+    P6[label="User Scam\nReport Rate", fillcolor="#70AD47"];
+}
+
+// Для цели 3 установлен только P6; причинное влияние P5 на P6 не подтверждено.
+
+}

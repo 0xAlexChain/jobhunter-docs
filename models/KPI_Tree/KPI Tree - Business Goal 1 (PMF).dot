@@ -1,0 +1,82 @@
+digraph KPI_Goal1_PMF {
+
+rankdir=TB;
+splines=ortho;
+nodesep=0.7;
+ranksep=0.8;
+
+graph[
+    fontname="Segoe UI",
+    fontsize=20,
+    labelloc="t",
+    label="Бизнес-цель 1 (Product-market fit)\nПодтверждение рентабельности бизнес-модели (базовой unit-экономики)"
+];
+
+node[
+    shape=box,
+    style="rounded,filled",
+    fontname="Segoe UI",
+    fontsize=11,
+    margin="0.25,0.12"
+];
+
+edge[
+    color="#7f8c8d",
+    arrowsize=0.8
+];
+
+subgraph cluster_business {
+    label="Business KPI";
+    color=white;
+
+    B1[label="Willingness\nTo Pay", fillcolor="#4F81BD", fontcolor=white];
+    B2[label="Conversion\nRate", fillcolor="#4F81BD", fontcolor=white];
+    B3[label="Technical\nMargin", fillcolor="#4F81BD", fontcolor=white];
+    B4[label="ARPPU", fillcolor="#4F81BD", fontcolor=white];
+    B5[label="Recommendation\nSatisfaction", fillcolor="#4F81BD", fontcolor=white];
+    B6[label="Relevant\nMatch Rate", fillcolor="#4F81BD", fontcolor=white];
+    B7[label="Technical Margin\nper Active User", fillcolor="#4F81BD", fontcolor=white];
+    B8[label="Gross\nMargin", fillcolor="#4F81BD", fontcolor=white];
+    B9[label="Net Promoter\nScore", fillcolor="#4F81BD", fontcolor=white];
+}
+
+subgraph cluster_product {
+    label="Product KPI";
+    color=white;
+
+    P3[label="Scam\nPrecision", fillcolor="#70AD47"];
+    P4[label="Data\nFreshness", fillcolor="#70AD47"];
+    P5[label="Crawl Success\nRate", fillcolor="#70AD47"];
+    P6[label="Paywall\nFunnel", fillcolor="#70AD47"];
+    P7[label="Cost per\nActive User", fillcolor="#70AD47"];
+}
+
+subgraph cluster_operational {
+    label="Operational KPI";
+    color=white;
+    
+    O1[label="LLM Cost per\nActive User", fillcolor="#ED7D31"];
+    O2[label="Server Cost per\nActive User", fillcolor="#ED7D31"];
+}
+
+B5 -> B1;
+B6 -> B1;
+B5 -> B9;
+B6 -> B9;
+P3 -> B1;
+P4 -> B1;
+P5 -> B1;
+B1 -> B2;
+B5 -> B2;
+P6 -> B2;
+B4 -> B3;
+B2 -> B3;
+B2 -> B7;
+P7 -> B7;
+B3 -> B8;
+B7 -> B8;
+
+O1 -> P7;
+O2 -> P7;
+
+}

@@ -1,0 +1,37 @@
+{
+  "name": "vacancy_semantic_profile",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "sem_p": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "role_scope": {
+            "type": "array",
+            "description": "Embedding-ready semantic statements derived from normalized vacancy responsibilities. One statement per item.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "role_req": {
+            "type": "array",
+            "description": "Embedding-ready semantic statements derived from normalized vacancy requirements. One statement per item.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "role_scope",
+          "role_req"
+        ]
+      }
+    },
+    "required": [
+      "sem_p"
+    ]
+  }
+}

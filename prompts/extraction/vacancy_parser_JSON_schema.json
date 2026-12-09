@@ -1,0 +1,342 @@
+{
+  "name": "vacancy_parser",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "pos": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Primary role/job title only. Original language omly. If the role/job title cannot be identified, return null."
+      },
+      "pos_en": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Primary role/job title only. Normalize to canonical English. Normalize word order according to common industry conventions: seniority modifiers first (e.g. Junior, Senior, Lead, Principal), followed by the role title, then optional specialization or domain. Examples: 'Senior Product Manager', 'Lead Data Engineer', 'Principal Software Engineer'. If the role/job title cannot be identified, return null."
+      },
+      "cmp": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Company or employer name only."
+      },
+      "cnt": {
+        "type": "array",
+        "description": "Recruiter or company contacts including emails, phone numbers, Telegram, LinkedIn, URLs, or usernames. Exclude person names. One item per one contact. Do not duplicate items.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "ctr": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Primary country of the company location. Infer when the country that is explicitly specified and clearly associated with the company's location or place of business; otherwise null. Set only ISO-3166-1 alpha-2 country code."
+      },
+      "loc": {
+        "type": "array",
+        "description": "Company location. A city that is explicitly named and clearly associated with the company’s location or place of business. Extract only the city name (e.g. 'Berlin', 'London', 'New York'). Exclude country, region/state, district, street, and remote-work indicators. If multiple cities are listed, return all unique city names. Normalize to canonical English. If no city is specified, return empty.",
+        "items": {
+          "type": [
+            "string"
+          ]
+        }
+      },
+      "spec": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "Software Engineering",
+          "DevOps & SRE",
+          "Platform & Infrastructure",
+          "QA & Reliability",
+          "Cybersecurity",
+          "Analytics & BI",
+          "Data Engineering",
+          "AI/ML",
+          "Product Management",
+          "Project/Program Management",
+          "Business/System Analysis",
+          "UI/UX",
+          "Game Design",
+          "Media & Creative Production",
+          "Marketing",
+          "PR & Communications",
+          "SMM & Community Management",
+          "Content & Copywriting",
+          "SEO & ASO",
+          "Performance Marketing",
+          "Sales",
+          "Partnerships",
+          "Customer Success",
+          "Support",
+          "C-Level",
+          "Architecture",
+          "Technical Leadership",
+          "Strategy & Consulting",
+          "HR & Recruitment",
+          "Methodology",
+          "Other"
+        ],
+        "description": "Primary specialization inferred from the role title, job responsibilities, and skills. Return exactly one allowed enum value. Prefer role title and job responsibilities over skills. If multiple apply, choose the most relevant primary specialization. Use closest valid match only when strongly supported."
+      },
+      "gr": {
+        "type": "array",
+        "description": "Candidate seniority level.",
+        "items": {
+          "type": "string",
+          "enum": [
+            "IN",
+            "JR",
+            "MD",
+            "SR",
+            "LD",
+            "MG",
+            "DR",
+            "EX"
+          ]
+        }
+      },
+      "wf": {
+        "type": "array",
+        "description": "Work format. Include each explicitly specified work format using the codes: OS on-site/office, HY hybrid, RM remote. Do not duplicate items. If no work format is specified, return null.",
+        "items": {
+          "type": "string",
+          "enum": [
+            "OS",
+            "HY",
+            "RM"
+          ]
+        }
+      },
+      "emp": {
+        "type": "string",
+        "description": "Primary employment type. Extract only if employment type is explicitly stated; otherwise null. Do not infer based on the time zone (e.g. EMEA timezone, EMEA overlap, US timezone overlap or Working hours overlap is not employment type). Use the codes: FT full-time, PT part-time, CT contract, TP temporary, IN internship, FL freelance.",
+        "enum": [
+          "FT",
+          "PT",
+          "CT",
+          "TP",
+          "IN",
+          "FL"
+        ]
+      },
+      "tr": {
+        "type": "boolean",
+        "description": "True only if business travel or travel requirements are explicitly mentioned."
+      },
+      "sal": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Compensation information.",
+        "properties": {
+          "min": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Minimum salary. Use for phrases like 'from X'. Set only what is provided; do not invent the missing bound."
+          },
+          "max": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Maximum salary. Use for phrases like 'up to X' or for single salary values. Set only what is provided; do not invent the missing bound."
+          },
+          "cur": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Salary currency. Set ISO-4217 alpha-3 code only if currency name/symbol is explicitly stated alongside the salary values; otherwise null."
+          },
+          "per": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "HR",
+              "DY",
+              "WK",
+              "MO",
+              "YR"
+            ],
+            "description": "Salary period. Salary period must be extracted only if period name/symbol is explicitly stated along with salary currency; otherwise do not infer from other compensation information and set null. Use the codes: HR Hour, DY Day, WK Week, MO Month, YR Year."
+          },
+          "gross": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Gross salary indicator. True only if before taxes (e.g. gross/brutto/'до вычета') is explicitly specified; false only if after taxes (e.g. net/'на руки') is explicitly specified; otherwise null."
+          }
+        },
+        "required": [
+          "min",
+          "max",
+          "cur",
+          "per",
+          "gross"
+        ]
+      },
+      "exp": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Minimum required years of experience for role or specialization. Set if required years is explicit or unambiguous; set to 0 if experience is explicitly not required; otherwise null."
+      },
+      "lang": {
+        "type": "array",
+        "description": "Language requirements.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "l": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Language code using ISO-639-1."
+            },
+            "v": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Language proficiency level using CEFR."
+            },
+            "m": {
+              "type": "boolean",
+              "description": "Language requirements indicator. True if the language proficiency is explicitly mentioned as required or in the section of role mandatory requirements; False if the language proficiency is explicitly mentioned as optional or in the section of role optional/preferred/advantage qualifications."
+            }
+          },
+          "required": [
+            "l",
+            "v",
+            "m"
+          ]
+        }
+      },
+      "sk": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Hard skills. Normalize to canonical English; return only abbreviations if they are specified. Do not duplicate items.",
+        "properties": {
+          "man_sk_en": {
+            "type": "array",
+            "description": "Mandatory hard skills. One item per one hard skill.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "opt_sk_en": {
+            "type": "array",
+            "description": "Optional, preferred or advantage hard skills (e.g. in the context of requirements like 'plus'). One item per one hard skill.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "man_sk_en",
+          "opt_sk_en"
+        ]
+      },
+      "res_en": {
+        "type": "array",
+        "description": "Job responsibilities. Normalize to canonical English action statements. One item per responsibility. Do not repeat semantically equivalent items.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "req_en": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Role requirements. Normalize to canonical English action statements.",
+        "properties": {
+          "man_req_en": {
+            "type": "array",
+            "description": "Role mandatory requirements. One item per requirement. Do not repeat semantically equivalent items.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "opt_req_en": {
+            "type": "array",
+            "description": "Role optional/preferred/advantage qualifications (e.g. like 'plus'). One item per requirement. Do not repeat semantically equivalent items.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "man_req_en",
+          "opt_req_en"
+        ]
+      },
+      "ctr_req_en": {
+        "type": "array",
+        "description": "Residency requirements. One item per one requirement.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ctr_r": {
+              "type": [
+                "string"
+              ],
+              "description": "Country code: use ISO-3166-1 alpha-2."
+            },
+            "ctr_r_t": {
+              "type": [
+                "string"
+              ],
+              "description": "Requirement type. Set IN if the requirement involves residence or employment in a specific country; set EX if the requirement prohibits or excludes residence or employment in a specific country.",
+              "enum": [
+                "IN",
+                "EX"
+              ]
+            }
+          },
+          "required": [
+            "ctr_r",
+            "ctr_r_t"
+          ]
+        }
+      }
+    },
+    "required": [
+      "pos",
+      "pos_en",
+      "cmp",
+      "cnt",
+      "ctr",
+      "loc",
+      "spec",
+      "gr",
+      "wf",
+      "emp",
+      "tr",
+      "sal",
+      "exp",
+      "lang",
+      "sk",
+      "res_en",
+      "req_en",
+      "ctr_req_en"
+    ]
+  }
+}

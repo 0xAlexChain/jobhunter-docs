@@ -1,0 +1,45 @@
+# Logs
+**/*.log
+**/logs/
+**/log/
+
+# Temporary
+**/tmp/
+**/temp/
+**/.tmp/
+**/.cache/
+**.temp-repair/
+
+# Build artifacts
+**/dist/
+**/build/
+**/out/
+**/target/
+
+# Coverage
+**/coverage/
+
+# Generated artifacts
+**/generated/
+**/*.generated.*
+**/*.gen.*
+
+# Dependencies
+**/node_modules/
+**/.venv/
+**/venv/
+
+# Large data
+**/*.csv
+**/*.parquet
+**/*.jsonl
+
+# Binary/build files
+**/*.exe
+**/*.dll
+**/*.so
+**/*.dylib
+**/*.bin
+**/*.zip
+**/*.7z
+**/*.rar

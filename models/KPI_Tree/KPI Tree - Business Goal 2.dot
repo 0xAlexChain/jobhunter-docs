@@ -1,0 +1,63 @@
+digraph KPI_Goal2 {
+
+rankdir=TB;
+splines=ortho;
+nodesep=0.45;
+ranksep=0.8;
+
+graph[
+    fontname="Segoe UI",
+    fontsize=18,
+    labelloc="t",
+    label="Бизнес-цель 2 (MBI)\nПодтвердить значимость экономии времени пользователя\nПунктир — гипотеза влияния; стрелка не задаёт формулу KPI"
+];
+
+node[
+    shape=box,
+    style="rounded,filled",
+    fontname="Segoe UI",
+    fontsize=11,
+    margin="0.20,0.12"
+];
+
+edge[
+    color="#7f8c8d",
+    arrowsize=0.8,
+    style=dashed
+];
+
+subgraph cluster_business {
+    label="Business KPI";
+    color=white;
+
+    B1[label="Vacancies Reviewed\nBefore Application Intent", fillcolor="#4F81BD", fontcolor=white];
+    B2[label="User Time Saving\nOpinion Rate", fillcolor="#4F81BD", fontcolor=white];
+    B3[label="Time-to-First-Match", fillcolor="#4F81BD", fontcolor=white];
+}
+
+subgraph cluster_product {
+    label="Product KPI";
+    color=white;
+
+    P2[label="Parsing\nAccuracy", fillcolor="#70AD47"];
+    P3[label="Data\nFreshness", fillcolor="#70AD47"];
+}
+
+subgraph cluster_operational {
+    label="Operational KPI";
+    color=white;
+
+    O1[label="Processing\nLatency", fillcolor="#ED7D31"];
+    O2[label="Parsing Passed\nRate", fillcolor="#ED7D31"];
+}
+
+B3 -> B2;
+B1 -> B2;
+
+P2 -> B1;
+P3 -> B3;
+O1 -> B3 [label="↑ → ↑"];
+O2 -> B3;
+O1 -> P3 [label="↑ → ↑"];
+
+}

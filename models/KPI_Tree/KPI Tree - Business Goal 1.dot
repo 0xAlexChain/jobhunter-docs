@@ -1,0 +1,77 @@
+digraph KPI_Goal1 {
+
+rankdir=TB;
+splines=ortho;
+nodesep=0.6;
+ranksep=0.8;
+
+graph[
+fontname="Segoe UI",
+fontsize=20,
+labelloc="t",
+label="Бизнес-цель 1 (MBI)\nПодтвердить высокую ценность интеллектуального подбора вакансий\nПунктир — гипотеза влияния; стрелка не задаёт формулу KPI"
+];
+
+node[
+shape=box,
+style="rounded,filled",
+fontname="Segoe UI",
+fontsize=11,
+margin="0.20,0.12"
+];
+
+edge[
+color="#7f8c8d",
+arrowsize=0.8,
+style=dashed
+];
+
+subgraph cluster_business{
+label="Business KPI";
+color=white;
+
+B1[label="Recommendation\nSatisfaction",fillcolor="#4F81BD",fontcolor=white];
+B2[label="Relevant\nMatch Rate",fillcolor="#4F81BD",fontcolor=white];
+B3[label="Application Link\nClick Rate",fillcolor="#4F81BD",fontcolor=white];
+B4[label="Weekly Active\nMatches",fillcolor="#4F81BD",fontcolor=white];
+B6[label="Day 7\nRetention Rate",fillcolor="#4F81BD",fontcolor=white];
+}
+
+subgraph cluster_product{
+label="Product KPI";
+color=white;
+
+P1[label="Parsing\nAccuracy",fillcolor="#70AD47"];
+P2[label="Data\nFreshness",fillcolor="#70AD47"];
+P3[label="Duplicate Detection\nAccuracy",fillcolor="#70AD47"];
+P5[label="Hallucination\nRate",fillcolor="#70AD47"];
+P8[label="Active Telegram\nSources",fillcolor="#70AD47"];
+P9[label="Crawl Success\nRate",fillcolor="#70AD47"];
+}
+
+subgraph cluster_operational{
+label="Operational KPI";
+color=white;
+
+O1[label="Processing\nLatency",fillcolor="#ED7D31"];
+O2[label="Parsing Passed\nRate", fillcolor="#ED7D31"];
+}
+
+P1->B1;
+P1->B2;
+P2->B1;
+P2->B2;
+P3->B2;
+P5->P1;
+P8->B4;
+P9->B4;
+B2->B3;
+B1->B3;
+B1->B6;
+B2->B6;
+B4->B6;
+
+O1->P2 [label="↑ → ↑"];
+O2->B4;
+
+}
