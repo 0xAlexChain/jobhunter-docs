@@ -130,7 +130,7 @@ Cм. [Stakeholder Analysis Document](../context/Stakeholder%20Analysis%20Documen
 
 #### 1. Контекстная диаграмма (PlantUML)
 
-> Диаграмма [DFD Context Diagram](../models/Context%20Diagram.puml) (Level 0) построена в нотации **Gane & Sarson (Гейна — Сарсона)**.
+> Диаграмма [DFD Context Diagram](../context/Context%20Diagram.puml) (Level 0) построена в нотации **Gane & Sarson (Гейна — Сарсона)**.
 
 #### 2. Архитектурное описание контекста и границ
 
